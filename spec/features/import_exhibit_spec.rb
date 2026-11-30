@@ -46,11 +46,11 @@ the export option behind a bootstrap tab)))
       within('#import') do
         click_button 'Import data'
       end
+      expect(page).to have_text 'The exhibit was successfully updated.'
+      expect(page).to have_text 'A better title'
     ensure
       file.close
       file.unlink
     end
-    expect(page).to have_content 'The exhibit was successfully updated.'
-    expect(page).to have_content 'A better title'
   end
 end

@@ -27,8 +27,8 @@ describe 'Adding custom metadata field data', type: :feature do
     sleep(1) # The data isn't commited to solr immediately.
 
     visit spotlight.exhibit_solr_document_path(exhibit, 'dq287tq6352')
-    expect(page).to have_content 'Some Field'
-    expect(page).to have_content 'My new custom field value'
+    expect(page).to have_text 'Some Field'
+    expect(page).to have_text 'My new custom field value'
   end
 
   context 'when given a read-only field' do
@@ -59,6 +59,9 @@ describe 'Adding custom metadata field data', type: :feature do
       fill_in 'solr_document_sidecar_data_some-field_2', with: 'value 2'
 
       click_on 'Save changes'
+
+      # wait for save to finish by checking reloaded page content
+      expect(page).to have_text 'value 1 and value 2'
 
       expect(SolrDocument.new(id: 'dq287tq6352').sidecar(exhibit).data).to include 'some-field' => ['value 1', 'value 2']
     end

@@ -12,7 +12,7 @@ describe 'Edit in place', js: true, type: :feature do
 
       click_link 'Feature pages'
 
-      add_new_via_button('My New Feature Page')
+      add_new_via_button('My New Feature Page', alert: 'The feature page was created.')
 
       expect(page).to have_css('h3', text: 'My New Feature Page')
 
@@ -26,7 +26,7 @@ describe 'Edit in place', js: true, type: :feature do
       end
       click_button 'Save changes'
 
-      expect(page).to have_content('Feature pages were successfully updated.')
+      expect(page).to have_text('Feature pages were successfully updated.')
       expect(page).to have_css('h3', text: 'My Newer Feature Page')
       expect(page).to have_no_css('h3', text: 'My New Feature Page')
     end
@@ -38,7 +38,7 @@ describe 'Edit in place', js: true, type: :feature do
 
       click_link 'Feature pages'
 
-      add_new_via_button('My New Feature Page')
+      add_new_via_button('My New Feature Page', alert: 'The feature page was created.')
 
       expect(page).to have_css('h3', text: 'My New Feature Page')
 
@@ -81,7 +81,7 @@ describe 'Edit in place', js: true, type: :feature do
 
       click_button 'Save changes'
 
-      expect(page).to have_content('The exhibit was successfully updated.')
+      expect(page).to have_text('The exhibit was successfully updated.')
 
       click_link 'Main menu'
 
@@ -106,6 +106,7 @@ describe 'Edit in place', js: true, type: :feature do
 
       click_button 'Save changes'
 
+      expect(page).to have_button('Save changes', disabled: false) # Wait for new page
       within('.metadata_fields') do
         expect(page).to have_css('a[href="#edit-in-place"]', text: 'Brand new name')
         expect(page).to have_selector('button[name="button"][type="submit"][data-restore-default="true"]', text: 'Restore default', visible: true)
@@ -114,6 +115,7 @@ describe 'Edit in place', js: true, type: :feature do
       click_button 'Restore default'
       click_button 'Save changes'
 
+      expect(page).to have_button('Save changes', disabled: false) # Wait for new page
       within('.metadata_fields') do
         expect(page).to have_css('a[href="#edit-in-place"]', text: 'Personal names')
         expect(page).to have_no_selector('button[name="button"][type="submit"][data-restore-default="true"]', text: 'Restore default')
