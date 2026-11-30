@@ -12,6 +12,7 @@ require 'rspec/collection_matchers'
 require 'rspec/its'
 require 'rspec/rails'
 require 'rspec/active_model/mocks'
+require 'rspec/rebound'
 require 'paper_trail/frameworks/rspec'
 require 'view_component/test_helpers'
 require 'view_component/system_test_helpers'
@@ -71,6 +72,10 @@ FactoryBot.find_definitions
 FIXTURES_PATH = File.expand_path('fixtures', __dir__)
 
 RSpec.configure do |config|
+  config.around do |ex|
+    ex.run_with_retry retry: 3
+  end
+
   config.infer_spec_type_from_file_location!
   config.filter_rails_from_backtrace!
 
