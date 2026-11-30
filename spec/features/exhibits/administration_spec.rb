@@ -124,13 +124,12 @@ describe 'Exhibit Administration', type: :feature do
     end
 
     it 'displays the error message from the server if there is one', js: true do
-      visit spotlight.edit_exhibit_path(exhibit)
-      fill_in email_id_0, with: email_address_0
-      find_by_id('another-email').click
-      fill_in email_id_1, with: email_address_1
-      click_button 'Save changes'
+      first_email = exhibit.contact_emails.create!(email: email_address_0)
+      _second_email = exhibit.contact_emails.create!(email: email_address_1)
 
-      Spotlight::ContactEmail.all.first.destroy
+      visit spotlight.edit_exhibit_path(exhibit)
+
+      first_email.destroy
       page.accept_confirm do
         find_all('.contact-email-delete').first.click
       end
