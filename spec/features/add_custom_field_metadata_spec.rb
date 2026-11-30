@@ -60,6 +60,9 @@ describe 'Adding custom metadata field data', type: :feature do
 
       click_on 'Save changes'
 
+      # wait for save to finish by checking reloaded page content
+      expect(page).to have_text 'value 1 and value 2'
+
       expect(SolrDocument.new(id: 'dq287tq6352').sidecar(exhibit).data).to include 'some-field' => ['value 1', 'value 2']
     end
   end
